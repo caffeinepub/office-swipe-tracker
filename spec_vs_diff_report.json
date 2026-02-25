@@ -1,0 +1,50 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-25T02:33:13.089Z",
+  "summary": "The diff addresses all four requirements. REQ-9 is partially addressed — the backend uses a Map for storage but the implementation uses a let (non-stable) binding rather than stable var, which may not survive canister upgrades as required. REQ-10 and REQ-11 are implemented in backend/main.mo with filtering and aggregation logic. REQ-12 is implemented in useQueries.ts with invalidation of all three query keys on mutation success. However, REQ-9's stable storage guarantee is questionable, and the monthly filter logic in getMonthlyRecords uses a rough approximation (dividing by 30 days) that may produce incorrect month matching.",
+  "missing_requirements": [
+    {
+      "id": "REQ-9",
+      "requirement": "The backend uses stable variables or equivalent persistent storage so data is not wiped on canister upgrade.",
+      "reason": "In backend/main.mo, attendanceData is declared with let (not stable var), meaning it will be wiped on canister upgrade. The migration.mo file exists but a let binding cannot participate in stable memory migration the same way a stable var does. The AC explicitly requires data to survive canister upgrades.",
+      "evidence": [
+        "backend/main.mo",
+        "backend/migration.mo"
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "requirement": "The monthly query returns all records submitted for the selected month with correct date matching.",
+      "reason": "The getMonthlyRecords function filters by dividing nanosecond timestamps by (1000000000 * 60 * 60 * 24 * 30) to get a month index, which is a rough approximation and will produce incorrect month boundaries since months have 28-31 days, not exactly 30. Records near month boundaries may appear in the wrong month or be missed entirely.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "A migration.mo module was added that defines a no-op migration function mapping old actor state to new actor state.",
+      "reason": "The build request does not mention adding a migration module or file. The requirements only ask to fix existing functions using stable storage. Adding a new migration.mo file was not requested.",
+      "evidence": [
+        "backend/migration.mo"
+      ]
+    },
+    {
+      "description": "A weekly-records query key invalidation was added in useRecordAttendance in addition to monthly-records and weekly-summary.",
+      "reason": "REQ-12 specifically mentions invalidating weekly summary and monthly summary data. The weekly-records key invalidation goes beyond what was specified, though it is a minor extension in support of the weekly view updating.",
+      "evidence": [
+        "frontend/src/hooks/useQueries.ts"
+      ]
+    }
+  ],
+  "confidence": 0.78,
+  "changed_files": [
+    "backend/main.mo",
+    "backend/migration.mo",
+    "frontend-file-summaries.txt",
+    "frontend/src/hooks/useQueries.ts",
+    "frontend/src/pages/DailyEntryPage.tsx",
+    "project_state.json"
+  ]
+}

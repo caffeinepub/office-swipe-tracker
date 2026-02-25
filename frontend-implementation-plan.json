@@ -1,0 +1,28 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Fix attendance data persistence and sync to weekly/monthly summaries",
+  "requirements": [
+    {
+      "id": "REQ-12",
+      "summary": "Fix the frontend React Query hooks to correctly invalidate and refetch weekly and monthly summary data after a successful attendance record submission",
+      "acceptanceCriteria": [
+        "After submitting a daily entry form, the weekly summary view updates to show the new record.",
+        "After submitting a daily entry form, the monthly view updates to include the new record.",
+        "No manual page refresh is required for the data to appear in the summary views."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/hooks/useQueries.ts",
+          "operation": "modify",
+          "description": "Update the useRecordAttendance mutation to invalidate all related query keys (weekly summary, monthly records) after successful submission. Ensure the mutation's onSuccess callback calls queryClient.invalidateQueries for both 'weeklySummary' and 'monthlyRecords' query keys, triggering automatic refetch of all dependent views. Verify the queryClient instance is correctly imported and used."
+        },
+        {
+          "path": "frontend/src/pages/DailyEntryPage.tsx",
+          "operation": "modify",
+          "description": "Ensure the form submission handler correctly awaits the recordAttendance mutation and handles success/error states. Add a success toast notification when the record is submitted successfully and the queries have been invalidated. Confirm that the form does not need manual navigation or reload logic since React Query will automatically refetch the invalidated queries."
+        }
+      ]
+    }
+  ]
+}

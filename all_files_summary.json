@@ -1,0 +1,22 @@
+{
+  "backend/main.mo": "Main Motoko actor implementing attendance tracking with functions to record daily attendance, query monthly records, and compute weekly summaries including hours, breakfast bonuses, and leave deductions.",
+  "backend/migration.mo": "Migration module that defines old and new actor state shapes for attendance data and provides a no-op `run` function since the schema is unchanged.",
+  "feature_evidence.json": "Feature evidence report linking the React Query cache-invalidation fix (invalidating weekly/monthly queries after attendance submission) to its relevant files, components, and test ID REQ-12.",
+  "frontend-file-summaries.txt": "JSON document containing one-sentence summaries of each frontend source file, serving as a reference overview of the frontend codebase.",
+  "frontend/index.css": "Tailwind base CSS file defining OKLCH-based CSS custom properties for light and dark color themes including background, foreground, primary, chart, and sidebar tokens.",
+  "frontend/index.html": "Minimal HTML entry point for the Office Attendance Tracker app, mounting the React app at `#root` and loading `src/main.tsx` as an ES module.",
+  "frontend/src/App.tsx": "Root React component that sets up TanStack Router with three routes (Daily Entry, Weekly, Monthly) wrapped in a shared Layout with a Toaster notification component.",
+  "frontend/src/components/Layout.tsx": "Shell layout component rendering a sticky header with logo and navigation, a main content area, and a footer with copyright and caffeine.ai attribution.",
+  "frontend/src/components/Navigation.tsx": "Navigation bar component rendering links to Daily Entry, Weekly, and Monthly pages, with active-route highlighting based on the current pathname.",
+  "frontend/src/hooks/useActor.ts": "React Query hook that creates and caches an authenticated or anonymous ICP backend actor, invalidating and refetching all dependent queries whenever the identity changes.",
+  "frontend/src/hooks/useInternetIdentity.ts": "Internet Identity authentication hook and provider that manages AuthClient lifecycle, login/logout flow, delegation validity, and exposes identity state via React context.",
+  "frontend/src/hooks/useQueries.ts": "Defines React Query hooks for recording attendance and fetching monthly, weekly summary, and weekly records data from the backend canister, using an anonymous principal for single-user mode.",
+  "frontend/src/index.css": "Global CSS file that imports Google Fonts, sets up Tailwind directives, and defines light/dark mode CSS custom properties for the app's color palette.",
+  "frontend/src/main.tsx": "Application entry point that renders the React app wrapped in QueryClientProvider and InternetIdentityProvider.",
+  "frontend/src/pages/DailyEntryPage.tsx": "Form page for recording a single day's attendance including swipe-in/out times, breakfast, and leave type, with validation and live preview of calculated hours.",
+  "frontend/src/pages/MonthlyPage.tsx": "Page displaying a navigable monthly table of attendance records with totals for hours worked, breakfast bonuses, leave days, and working days.",
+  "frontend/src/pages/WeeklyPage.tsx": "Page showing a weekly attendance view with per-day rows, core hours status, and a summary of total hours worked and leave, with week navigation controls.",
+  "frontend/src/utils/timeUtils.ts": "Utility functions for time/date conversions (nanoseconds, HH:MM strings, Date objects), validation of time ranges and leave rules, and helpers for week/month calculations used across the app.",
+  "frontend/tailwind.config.js": "Tailwind CSS configuration for the frontend, defining dark mode, content paths, custom fonts, OKLCH-based color tokens, border radius, box shadows, and keyframe animations using typography, container-queries, and animate plugins.",
+  "project_state.json": "Project state metadata describing the office attendance tracker app's features, architectural rules, known issues (daily entries not persisting to weekly/monthly views), and incremental build plan across schema version 5."
+}

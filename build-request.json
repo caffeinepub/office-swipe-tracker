@@ -1,0 +1,94 @@
+{
+  "kind": "build_request",
+  "title": "Fix attendance data persistence and sync to weekly/monthly summaries",
+  "projectName": "Office Attendance Tracker",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-9",
+      "text": "Fix the backend `recordAttendance` function to correctly persist daily attendance records in stable storage so that submitted entries are retained across queries and canister upgrades.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "its not being stored or reflected in the weekly and monthly summary"
+        ]
+      },
+      "acceptanceCriteria": [
+        "After submitting a daily attendance entry, the record is retrievable via the monthly query for the correct month.",
+        "Records survive repeated queries without being lost.",
+        "The backend uses stable variables or equivalent persistent storage so data is not wiped on canister upgrade."
+      ]
+    },
+    {
+      "id": "REQ-10",
+      "text": "Fix the weekly summary query so it reads from the persisted attendance records and correctly aggregates daily hours, breakfast bonuses, leave deductions, and core hours compliance for the requested week.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "not being stored or reflected in the weekly and monthly summary"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The weekly summary endpoint returns correct totals (hours worked, breakfast bonuses, leave deductions) based on stored records for the queried week.",
+        "Days with no records appear as empty/zero entries rather than causing errors.",
+        "The 42.5 hr weekly target progress is computed from actual stored data."
+      ]
+    },
+    {
+      "id": "REQ-11",
+      "text": "Fix the monthly records query so it reads from persisted attendance records and returns all stored entries for the requested month, including daily hours, leave type, and breakfast bonus.",
+      "target": "backend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "not being stored or reflected in the weekly and monthly summary"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The monthly query returns all records submitted for the selected month.",
+        "Each returned record includes the correct date, daily hours, leave type, and breakfast bonus.",
+        "Navigating to a month that has stored entries shows those entries in the monthly table."
+      ]
+    },
+    {
+      "id": "REQ-12",
+      "text": "Fix the frontend React Query hooks in `useQueries.ts` to correctly invalidate and refetch weekly and monthly summary data after a successful attendance record submission, so the UI reflects newly stored entries without requiring a manual page reload.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4"
+        ],
+        "quotes": [
+          "not being stored or reflected in the weekly and monthly summary"
+        ]
+      },
+      "acceptanceCriteria": [
+        "After submitting a daily entry form, the weekly summary view updates to show the new record.",
+        "After submitting a daily entry form, the monthly view updates to include the new record.",
+        "No manual page refresh is required for the data to appear in the summary views."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not change the existing UI layout or visual theme.",
+    "All backend logic must remain in the single actor in backend/main.mo.",
+    "Do not modify files under frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useActor.ts, frontend/src/main.tsx, or frontend/src/components/ui."
+  ],
+  "nonGoals": [
+    "Adding new attendance fields or leave types not already defined.",
+    "Changing the time picker constraints or validation rules.",
+    "Multi-user or authentication changes."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

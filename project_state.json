@@ -1,0 +1,149 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Office attendance tracker app where users can log daily swipe-in and swipe-out times. Tracks total weekly office hours (target: 42.5 hrs), with optional breakfast bonus (+0.5 hrs/day, max 45 hrs/week). Valid time range is 7:00 AM–7:00 PM. Core hours are 9:30 AM–4:00 PM. Supports leave tracking (full day, first-half, second-half) with hour deductions. Data stored per day and month. Being built incrementally: starting with swipe in/out + weekly hours, then adding leaves and breakfast bonuses.",
+  "architectural_notes": [
+    "Time entries are only valid between 7:00 AM and 7:00 PM",
+    "Core hours requirement: 9:30 AM to 4:00 PM must be covered",
+    "Weekly target: 42.5 hrs base; with daily breakfast bonus max is 45 hrs/week",
+    "Half-day leave rules: first-half leave requires in-time before 1:00 PM; second-half leave requires out-time after 12:30 PM"
+  ],
+  "known_issues": [
+    "Daily attendance entries are not being persisted or reflected in weekly and monthly summary views"
+  ],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-build-a-daily-attendance-entry-form-where-users-can-select-a-date-enter-swipe-in-and-swipe-out-times-time-picker-constrained-to-7-00-am-7-00-pm-toggle-a-breakfast-checkbox-and-select-a-leave-type-none-full-day-first-half-second-half-show-inline-validation-errors-for-invalid-time-ranges-or-incompatible-leave-type-time-combinations",
+      "title": "Build a daily attendance entry form where users can: select a date, enter swipe-in and swipe-out times (time picker, constrained to 7:00 AM–7:00 PM), toggle a breakfast checkbox, and select a leave type (None, Full Day, First Half, Second Half). Show inline validation errors for invalid time ranges or incompatible leave type + time combinations.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-weekly-summary-view-that-displays-all-days-of-the-selected-week-in-a-table-date-swipe-in-swipe-out-daily-hours-breakfast-bonus-leave-type-and-core-hours-compliance-status-show-a-weekly-totals-row-with-total-hours-total-bonus-total-leave-deductions-and-a-visual-indicator-showing-progress-toward-the-42-5-hr-weekly-target",
+      "title": "Build a weekly summary view that displays all days of the selected week in a table: date, swipe-in, swipe-out, daily hours, breakfast bonus, leave type, and core hours compliance status. Show a weekly totals row with total hours, total bonus, total leave deductions, and a visual indicator showing progress toward the 42.5 hr weekly target.",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-build-a-monthly-view-that-shows-a-summary-table-of-all-recorded-days-in-a-selected-month-date-daily-hours-leave-type-and-breakfast-bonus-include-a-monthly-totals-row-allow-the-user-to-navigate-between-months",
+      "title": "Build a monthly view that shows a summary table of all recorded days in a selected month: date, daily hours, leave type, and breakfast bonus. Include a monthly totals row. Allow the user to navigate between months.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-apply-a-clean-professional-visual-theme-suited-for-a-corporate-productivity-tool-use-a-neutral-color-palette-with-a-warm-accent-color-not-blue-or-purple-clear-typography-and-a-structured-card-table-layout-enforce-the-theme-consistently-across-all-views",
+      "title": "Apply a clean, professional visual theme suited for a corporate productivity tool. Use a neutral color palette with a warm accent color (not blue or purple), clear typography, and a structured card/table layout. Enforce the theme consistently across all views.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-fix-the-frontend-react-query-hooks-in-usequeries-ts-to-correctly-invalidate-and-refetch-weekly-and-monthly-summary-data-after-a-successful-attendance-record-submission-so-the-ui-reflects-newly-stored-entries-without-requiring-a-manual-page-reload",
+      "title": "Fix the frontend React Query hooks in `useQueries.ts` to correctly invalidate and refetch weekly and monthly summary data after a successful attendance record submission, so the UI reflects newly stored entries without requiring a manual page reload.",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Daily swipe in/out time entry with valid range 7:00 AM–7:00 PM",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Weekly hours tracking with 42.5 hr target and core hours 9:30 AM–4:00 PM",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Breakfast bonus: +0.5 hr per day if breakfast taken at office (max 45 hrs/week)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "Leave tracking: full day, first-half (in before 1:00 PM), second-half (out after 12:30 PM) with hour deductions from weekly total",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Persistent data storage per day and month",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Create a backend data model to store daily attendance records per employee, including: date, swipe-in time, swipe-out time, breakfast taken (boolean), leave type (none, full-day, first-half, second-half), and computed daily office hours. Records must be persisted per day and retrievable by month.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Implement backend logic to validate and compute daily office hours: (1) Only times between 7:00 AM and 7:00 PM are valid — reject entries outside this range. (2) Daily hours = swipe-out minus swipe-in. (3) Add 0.5 hours if breakfast was taken at the office that day. (4) Core hours window is 9:30 AM to 4:00 PM — flag days where the employee was not present during this window.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Implement backend leave logic with hour deductions: (1) Full-day leave deducts 8.5 hours (42.5 / 5) from the weekly total. (2) First-half leave: valid only if swipe-in is before 1:00 PM; deducts 4.25 hours. (3) Second-half leave: valid only if swipe-out is after 12:30 PM; deducts 4.25 hours. Weekly total hours must account for leave deductions.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Implement a backend weekly summary query that computes: total hours worked in a given week, total breakfast bonuses applied (capped such that weekly max is 45 hrs), total leave hours deducted, and whether the 42.5 hr weekly target was met.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Fix the backend `recordAttendance` function to correctly persist daily attendance records in stable storage so that submitted entries are retained across queries and canister upgrades.",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-11",
+      "summary": "Fix the weekly summary query so it reads from the persisted attendance records and correctly aggregates daily hours, breakfast bonuses, leave deductions, and core hours compliance for the requested week.",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-12",
+      "summary": "Fix the monthly records query so it reads from persisted attendance records and returns all stored entries for the requested month, including daily hours, leave type, and breakfast bonus.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "Office Attendance Tracker",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

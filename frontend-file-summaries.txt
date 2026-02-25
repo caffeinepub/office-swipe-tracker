@@ -1,0 +1,12 @@
+{
+  "frontend/src/App.tsx": "Main app component with TanStack Router setup, defining routes for Daily Entry (/), Weekly (/weekly), and Monthly (/monthly) pages, wrapped in a Layout with Toaster.",
+  "frontend/src/components/Layout.tsx": "Shell layout component with sticky header (logo + app title), main content area, and footer with dynamic year and caffeine.ai attribution link.",
+  "frontend/src/components/Navigation.tsx": "Top navigation bar with links to Daily Entry, Weekly, and Monthly pages, highlighting the active route using TanStack Router's useRouterState.",
+  "frontend/src/utils/timeUtils.ts": "Comprehensive utility module for time conversions (nanoseconds ↔ Date ↔ HH:MM strings), validation (7AM–7PM range, leave rules), week/month calculations, and formatting helpers.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations — `useRecordAttendance` mutation now invalidates all three query keys (`monthly-records`, `weekly-summary`, and `weekly-records`) on success so both the weekly breakdown table and monthly view refresh automatically after a submission.",
+  "frontend/src/pages/DailyEntryPage.tsx": "Daily attendance entry form with date picker, time inputs, breakfast checkbox, leave type selector, live preview, and backend submission; now parses the date string as local time (not UTC) via `parseDateStringLocal` to prevent timezone-related month/week mismatches.",
+  "frontend/src/pages/WeeklyPage.tsx": "Weekly summary page showing Mon–Fri breakdown table with swipe times, hours, breakfast, leave type, and core hours status; includes summary cards, animated progress bar toward 42.5hr target, and week navigation.",
+  "frontend/src/pages/MonthlyPage.tsx": "Monthly attendance view with sortable records table (date, swipe times, hours, breakfast, leave), monthly totals footer row, summary stat cards, and month navigation controls.",
+  "frontend/src/index.css": "Global styles with warm amber/orange OKLCH color palette, DM Sans font import, success/warning semantic tokens, and both light and dark mode theme variables.",
+  "frontend/tailwind.config.js": "Extended Tailwind config with DM Sans font family, success/warning/surface color tokens mapped to CSS variables, and card shadow utility."
+}
